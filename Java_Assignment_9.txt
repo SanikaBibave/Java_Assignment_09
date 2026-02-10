@@ -1,0 +1,202 @@
+PART-A THEORY QUESTIONS
+1.What are Local and Anonymous Classes?
+Local Classes:
+* A local class is a class defined inside a method, constructor, or block.
+* It is not visible outside the method where it is declared.
+* Local classes are used when a class is required only once in a method.
+* They can access local variables of the method only if they are final or effectively final.
+* Local classes can access instance variables and static variables of the outer class.
+* They cannot have access modifiers like public, private, or protected.
+* Local classes can extend another class or implement interfaces.
+* They help in better encapsulation and reduce code clutter.
+* Local classes cannot contain static members (except constants).
+* They are mostly used for helper logic within a method.
+Anonymous Classes:
+* An anonymous class is a class without a name.
+* It is declared and instantiated at the same time.
+* Used when a class is required for one-time use only.
+* Mostly used with interfaces or abstract classes.
+* It reduces the need to create separate class files.
+* Anonymous classes cannot have constructors.
+* They can override methods of the interface or superclass.
+* They can access final or effectively final local variables.
+* Commonly used in event handling and thread creation.
+* Makes code shorter but sometimes less readable.
+2.What is a String in Java? 
+* A String is a sequence of characters.
+* In Java, String is a predefined class present in java.lang package.
+* Strings are immutable, meaning they cannot be changed after creation.
+* String objects can be created using string literals or new keyword.
+* String literals are stored in the String Constant Pool (SCP).
+* Strings support many built-in methods like length(), charAt(), concat().
+* Java strings are thread-safe due to immutability.
+* Strings are widely used for text processing and data representation.
+* Any change to a string creates a new object in memory.
+* String class implements Serializable, Comparable, and CharSequence interfaces.
+3.Difference between String, StringBuilder, and StringBuffer 
+* String objects are immutable.
+* StringBuilder and StringBuffer are mutable.
+* String is thread-safe by default.
+* StringBuffer is thread-safe (synchronized).
+* StringBuilder is not thread-safe.
+* String is slower when modifying data.
+* StringBuilder is the fastest among the three.
+* StringBuffer is slower than StringBuilder due to synchronization.
+* String is stored in String Constant Pool.
+* StringBuilder and StringBuffer are stored in heap memory only.
+4.Why are Strings Immutable in Java? 
+* For security reasons, especially in networking and database URLs.
+* Helps in String Constant Pool memory optimization.
+* Improves thread safety without synchronization.
+* Prevents unexpected modification of shared objects.
+* Useful in hash-based collections like HashMap.
+* Hashcode remains constant, improving performance.
+* Supports caching of frequently used strings.
+* Makes String objects safe to use as keys.
+* Avoids data corruption in multi-threaded environments.
+* Helps maintain Java’s design simplicity and reliability.
+5.What is a String Pool in Java? 
+* String Pool is a special memory area inside heap.
+* It is used to stores string literals.
+* We can create string object 
+* Helps in reducing memory usage.
+* If the same string literal exists, Java reuses the object.
+* Created to improve performance.
+* Strings created using literals go to String Constant Pool.
+* Strings created using new keyword go to heap memory.
+* String Pool uses interning concept.
+* intern() method moves string to the pool.
+* Helps in faster comparison using reference equality.
+PART-B PRACTICLE QUESTION
+1.Write a program to reverse an array
+import java.util.Scanner;
+
+public class ReverseArray {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.println("Reversed array:");
+        for (int i = n - 1; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
+
+        sc.close();
+    }
+}
+2.Write a program to find maximum element in an array
+import java.util.Scanner;
+
+public class MaxArray {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int max = arr[0];
+
+        for (int i = 1; i < n; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+
+        System.out.println("Maximum element: " + max);
+        sc.close();
+    }
+}
+3.Write a program to find minimum element in an array
+import java.util.Scanner;
+
+public class MinArray {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int min = arr[0];
+
+        for (int i = 1; i < n; i++) {
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+        }
+
+        System.out.println("Minimum element: " + min);
+        sc.close();
+    }
+}
+4.Write a program to calculate sum of elements in an array
+import java.util.Scanner;
+
+public class SumArray {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+        int sum = 0;
+
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+            sum = sum + arr[i];
+        }
+
+        System.out.println("Sum of array elements: " + sum);
+        sc.close();
+    }
+}
+5.Write a program to find average of array elements
+import java.util.Scanner;
+
+public class AverageArray {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+        int sum = 0;
+
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+            sum = sum + arr[i];
+        }
+
+        double average = (double) sum / n;
+
+        System.out.println("Average of array elements: " + average);
+        sc.close();
+    }
+}
+
